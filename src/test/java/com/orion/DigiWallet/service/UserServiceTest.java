@@ -30,6 +30,7 @@ class UserServiceTest {
 
     private User user1;
     private User user2;
+    private User user3;
 
     @BeforeEach
     void setUp() {
@@ -42,6 +43,10 @@ class UserServiceTest {
         user2.setId(2L);
         user2.setFullName("Admin User");
         user2.setRole("ADMIN");
+
+        user3 = new User();
+        user3.setId(3L);
+        user3.setFullName("Null User");
     }
 
     //TODO: 1.6 - calculator method tests
@@ -118,22 +123,25 @@ class UserServiceTest {
         // Use assertions to verify the correctness of the returned greeting messages
 
         //remove @Disabled after implementing write test actual method
-        @Disabled
+//        @Disabled
         @Test
         void shouldReturnAdminGreeting_whenRoleIsAdmin() {
-
+            String generate = userService.generateGreetingMsg(user2.getRole());
+            assertEquals("Admin access enables",generate);
         }
 
-        @Disabled
+//        @Disabled
         @Test
         void shouldReturnUserGreeting_whenRoleIsNotAdmin() {
-
+            String generate = userService.generateGreetingMsg(user1.getRole());
+            assertEquals("User access",generate);
         }
 
-        @Disabled
+//        @Disabled
         @Test
         void shouldReturnUserGreeting_whenRoleIsNull() {
-
+            String generate = userService.generateGreetingMsg(user3.getRole());
+            assertEquals("User access",generate);
         }
     }
 
@@ -158,11 +166,11 @@ class UserServiceTest {
         // Uncomment the below assertions after implementing greeting message logic
         //ONLY IF 1.4 IS DONE
 
-       // assertNotNull(result.get(0).getUserGreetingMessage());
-        // assertNotNull(result.get(1).getUserGreetingMessage());
+         assertNotNull(result.get(0).getUserGreetingMessage());
+         assertNotNull(result.get(1).getUserGreetingMessage());
 
-        // assertTrue(result.get(0).getUserGreetingMessage().contains("User access"));
-        // assertTrue(result.get(1).getUserGreetingMessage().contains("Admin access"));
+         assertTrue(result.get(0).getUserGreetingMessage().contains("User access"));
+         assertTrue(result.get(1).getUserGreetingMessage().contains("Admin access"));
 
         // Verify repository interaction
         verify(mockUserRepository, times(1)).findAll();
@@ -171,7 +179,7 @@ class UserServiceTest {
     //TODO: 1.9
     // implement the unit test for getUserById method in UserService
     // remove @Disabled after implementing write test actual method
-    @Disabled
+
     @Test
     void getUserById_shouldReturnUserWithGreetingMessage() {
         // GIVEN
